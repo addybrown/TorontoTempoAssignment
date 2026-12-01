@@ -19,7 +19,7 @@ jupyter nbconvert --to notebook --execute --inplace part3.ipynb
 python validation.py
 ```
 
-#### Run Scraper to generate NBA Stats API data
+#### Run Scraper to generate WNBA Stats API data
 ```{bash}
 python scraper.py
 ```

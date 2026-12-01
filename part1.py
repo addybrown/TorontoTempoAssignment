@@ -1,6 +1,7 @@
 import os
 import json
 import pandas as pd
+import logging
 from build import SecondSpectrumProcessing
 
 if __name__ == "__main__":
@@ -35,6 +36,19 @@ if __name__ == "__main__":
             chance_df = processing_instance.build_chance()
             shot_df = processing_instance.build_shots()
             picks_df = processing_instance.build_picks()
+
+            #Quick Validation to ensure files are complete
+            picks_chance_df = picks_df.merge(chance_df, left_on = "chanceId", right_on = "id", suffixes=("_pick", "_chance"), how="inner")
+            if picks_chance_df["period"].max() < 4:
+                print(picks_chance_df["period"].max())
+                logging.warning(f"Game in {file_path} may be incomplete or missing data")
+
+            if chance_df["period"].max() < 4:
+                logging.warning(f"Game in {file_path} may be incomplete or missing data")
+
+            if shot_df["period"].max() < 4:
+                logging.warning(f"Game in {file_path} may be incomplete or missing data")
+
             player_reference = processing_instance.build_player_reference()
 
             id_mappings_list.append(id_mapping_df)

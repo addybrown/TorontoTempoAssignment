@@ -235,6 +235,11 @@ The notebook contains grouped summaries and outputs for these questions. Its cur
 - Space Differential before and after screen. 
 
 ## End to End Infrastructure Improvements 
+- Better logging for errors
+    - have better logging for errors, especially for basic logic checks to see if data is incomplete 
+    - can create logging severity, warning (flag, but don't action), severe (stop pipeline and action right away)
+    - build dashboard/distribution using context or knowledge as a report on each pipeline run, comparing expected data, against 
+        new data coming in.  
 - Use lightweight lakehouse approach
     - instead of paying large compute costs for something like Google Bigquery or Databricks 
     - would put raw .json files into blob-storage(azure) or s3 buckets on aws

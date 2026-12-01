@@ -82,7 +82,6 @@ def validate_fixture(fixture_dir: Path, expected_error: tuple[str | int, ...] | 
     print(f"PASS {fixture_dir.name}: models and processing methods validated")
     return True
 
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(

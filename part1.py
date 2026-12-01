@@ -44,7 +44,10 @@ if __name__ == "__main__":
             player_reference_list.append(player_reference)
 
     id_mappings_df = pd.concat(id_mappings_list, ignore_index=True)
-    id_mapping_df = id_mapping_df.drop_duplicates(subset = ["id"])
+    # Repeated roster entries across games are expected, but conflicting IDs are not.
+    id_mappings_df = id_mappings_df.drop_duplicates()
+    if id_mappings_df["id"].duplicated().any():
+        raise ValueError("Conflicting names or entity types found for an ID")
 
     chance_df = pd.concat(chance_list, ignore_index=True)
     shots_df = pd.concat(shot_list, ignore_index=True)

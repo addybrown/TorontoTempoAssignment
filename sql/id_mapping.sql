@@ -1,5 +1,7 @@
-CREATE TABLE second_spectrum.id_mapping (
+CREATE SCHEMA IF NOT EXISTS second_spectrum;
+
+CREATE TABLE second_spectrum.id_mappings (
     id TEXT PRIMARY KEY,
-    name STRING,
-    entity_type STRING
+    name TEXT,
+    entity_type TEXT
 );

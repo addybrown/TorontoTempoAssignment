@@ -45,7 +45,7 @@ The schema descriptions below reflect the generated CSVs currently in `output_fi
 erDiagram
     ID_MAPPINGS {
         TEXT id PK "source entity ID"
-        TEXT name PK "entity name"
+        TEXT name "entity name"
         TEXT entity_type "player or team"
     }
 
@@ -105,7 +105,7 @@ erDiagram
         TEXT bhrDefType
         TEXT scrDefType
         TEXT rollPop
-        TEXT bhrOutcomes "list-like value; serialize as JSON for a relational store"
+        JSONB bhrOutcomes "list-like value serialized as JSON"
     }
 
     PLAYER_REFERENCE {
@@ -115,13 +115,44 @@ erDiagram
         TEXT data_type
     }
 
+    WNBA_PLAYERS {
+        INTEGER player_id PK
+        TEXT player_name
+        REAL age
+        INTEGER gp
+        REAL min
+        REAL oreb
+        REAL dreb
+        REAL reb
+        REAL ast
+        REAL tov
+        REAL stl
+        REAL blk
+        REAL pf
+        REAL pfd
+        REAL pts
+        REAL plus_minus
+    }
+
     CHANCE ||--o{ SHOTS : "chanceId = id"
     CHANCE ||--o{ PICKS : "chanceId = id"
     ID_MAPPINGS ||--o{ SHOTS : "shooterId; entity_type=player"
     ID_MAPPINGS ||--o{ PICKS : "player IDs; entity_type=player"
     ID_MAPPINGS ||--o{ CHANCE : "offTeamId/defTeamId; entity_type=team"
     ID_MAPPINGS ||--o{ PICKS : "offTeamId/defTeamId; entity_type=team"
+    WNBA_PLAYERS ||--o{ PLAYER_REFERENCE : "player_id = source_player_id; source_system=statsapi"
+    ID_MAPPINGS ||--o{ PLAYER_REFERENCE : "id = source_player_id; source_system=second_spectrum"
 ```
+
+The player-reference relationships are conditional joins on `source_system`, not database-enforced foreign keys. Join the numeric WNBA `player_id` to the text `source_player_id` by casting the player ID to text. Event foreign keys enforce ID existence; the player/team entity-type conditions must be validated separately.
+
+### Indexes
+
+- `PICKS (ballhandlerId, screenerId)` — composite index
+- `PICKS (gameId)`
+- `SHOTS (gameId), (shooterId)`
+- `CHANCE (gameId)`
+- `PLAYER_REFERENCE (source_system)`
 
 ## Data pipeline
 
@@ -220,4 +251,4 @@ The notebook contains grouped summaries and outputs for these questions. Its cur
 - Table creation from code developed in [build.py]
 - Don't like the idea of fully autonomous agents, however like the idea of maybe a weekly job which
     - analyzing existing data formats in storage of .json files 
-    - provides a report on what has changed, and what it suggests 
+    - provides a report on what has changed, and what it suggests

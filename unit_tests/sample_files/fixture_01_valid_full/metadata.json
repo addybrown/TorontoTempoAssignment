@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "requestId": "fixture-01",
+  "data": {
+    "id": "5fa944e7-422e-40ab-b78c-69ec9d42cb23",
+    "year": 2026,
+    "month": 8,
+    "day": 19,
+    "description": "WAS - TOR : 2026-8-19",
+    "homeTeam": {
+      "id": "ddcad569-1c5c-4db3-986b-da765168d461",
+      "name": "Washington Mystics",
+      "players": [
+        {"id":"72bff82b-98a1-4ae6-a5c4-3cca0f25f953","name":"Sonia Citron","position":"G","externalIds":{"ngssId":1642785}},
+        {"id":"178372db-401d-4763-8990-0f6b1f5ea9be","name":"Georgia Amoore","position":"G","externalIds":{"ngssId":1642781}},
+        {"id":"b51c2d1f-1485-417f-ad2b-3d348123bf9c","name":"Michaela Onyenwere","position":"F","externalIds":{"ngssId":1630446}},
+        {"id":"e0f4fcf1-dfcf-4df7-8db1-505d6e3019e1","name":"Kiki Iriafen","position":"F","externalIds":{"ngssId":1642792}},
+        {"id":"569ec476-6da6-47fd-9915-b0f559753598","name":"Shakira Austin","position":"C","externalIds":{"ngssId":1631022}}
+      ]
+    },
+    "awayTeam": {
+      "id": "4f35fbc8-ba77-4e13-9df6-ffd6c838b27a",
+      "name": "Toronto Tempo",
+      "players": [
+        {"id":"00088cd8-4eba-4557-80c2-15f10ea578f9","name":"Kiki Rice","position":"G","externalIds":{"ngssId":1643445}},
+        {"id":"68610af0-90ca-4a2a-adee-ad21d7e1f1b4","name":"Julie Allemand","position":"G","externalIds":{"ngssId":1627700}},
+        {"id":"e49b540d-24a3-4dbc-b0d1-6e6480addb4e","name":"Laura Juskaite","position":"F","externalIds":{"ngssId":1643420}},
+        {"id":"73b125cb-0539-4e95-abb5-acf9e0105503","name":"Isabelle Harrison","position":"F","externalIds":{"ngssId":204330}},
+        {"id":"d68df187-fab5-4e8c-ad0e-9f9145b625a6","name":"Aneesah Morrow","position":"F","externalIds":{"ngssId":1642800}}
+      ]
+    }
+  }
+}

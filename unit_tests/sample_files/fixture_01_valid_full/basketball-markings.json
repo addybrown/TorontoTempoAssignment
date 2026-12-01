@@ -1,0 +1,12 @@
+{
+  "chances": [
+    {"id":"4bc85281-984f-5ff6-967f-7bcb11993cb2","possessionId":"ec98c3cd-7836-554f-a36a-a9bdba524e0d","gameId":"5fa944e7-422e-40ab-b78c-69ec9d42cb23","season":2026,"period":1,"offTeamId":"4f35fbc8-ba77-4e13-9df6-ffd6c838b27a","defTeamId":"ddcad569-1c5c-4db3-986b-da765168d461","outcome":"FGM2","ptsScored":2},
+    {"id":"f8b1f899-a739-560f-a4b2-ef7cbb2715b0","possessionId":"8b60c1cc-aed1-5613-9b1e-3b68d3242daa","gameId":"5fa944e7-422e-40ab-b78c-69ec9d42cb23","season":2026,"period":1,"offTeamId":"ddcad569-1c5c-4db3-986b-da765168d461","defTeamId":"4f35fbc8-ba77-4e13-9df6-ffd6c838b27a","outcome":"FGM3","ptsScored":3}
+  ],
+  "shots": [
+    {"id":"1b385ea8-5c74-5004-a837-c3d1da8f5710","gameId":"5fa944e7-422e-40ab-b78c-69ec9d42cb23","season":2026,"period":1,"chanceId":"4bc85281-984f-5ff6-967f-7bcb11993cb2","possessionId":"ec98c3cd-7836-554f-a36a-a9bdba524e0d","shooterId":"e49b540d-24a3-4dbc-b0d1-6e6480addb4e","region":"ra","shotClock":0.0,"three":false,"outcome":true,"fouled":false,"assisted":false,"distance":2.4816929705,"shotType":"layup","catchAndShoot":false,"contested":false}
+  ],
+  "picks": [
+    {"id":"8df3fe77-940d-5636-870e-a2fea05ab8f0","chanceId":"f8b1f899-a739-560f-a4b2-ef7cbb2715b0","possessionId":"8b60c1cc-aed1-5613-9b1e-3b68d3242daa","direct":true,"offTeamId":"ddcad569-1c5c-4db3-986b-da765168d461","defTeamId":"4f35fbc8-ba77-4e13-9df6-ffd6c838b27a","ballhandlerId":"569ec476-6da6-47fd-9915-b0f559753598","screenerId":"b51c2d1f-1485-417f-ad2b-3d348123bf9c","ballhandlerDefId":"73b125cb-0539-4e95-abb5-acf9e0105503","screenerDefId":"e49b540d-24a3-4dbc-b0d1-6e6480addb4e","bhrDefType":"over","scrDefType":"show","rollPop":"other","bhrOutcomes":["AST3","PASS","AST"]}
+  ]
+}
